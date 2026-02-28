@@ -13,7 +13,7 @@ export default clerkMiddleware(async (auth, request) => {
   if (process.env.NEXT_PUBLIC_DISABLE_AUTH === "1") {
     return NextResponse.next();
   }
-
+//aa
   if (!isPublicRoute(request)) {
     await auth.protect();
   }
