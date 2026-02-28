@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReSearch AI - Upload</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#3c83f6",
+              "background-light": "#f5f7f8",
+              "background-dark": "#101722",
+              "neutral-dark": "#1e2430", // Derived for card backgrounds
+              "neutral-border": "#2d3544", // Derived for borders
+            },
+            fontFamily: {
+              "display": ["Inter", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 h-screen overflow-hidden flex">
+<!-- Sidebar -->
+<div class="w-64 flex-shrink-0 flex flex-col h-full bg-white dark:bg-[#111418] border-r border-slate-200 dark:border-neutral-border">
+<div class="p-6 flex flex-col h-full justify-between">
+<div class="flex flex-col gap-8">
+<!-- Branding -->
+<div class="flex gap-3 items-center">
+<div class="bg-primary/20 flex items-center justify-center rounded-lg size-10">
+<span class="material-symbols-outlined text-primary">science</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-tight">ReSearch AI</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-medium">v1.0.3</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-neutral-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-primary" href="#">
+<span class="material-symbols-outlined text-xl fill-1">upload_file</span>
+<span class="text-sm font-medium">Upload Paper</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-neutral-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">account_tree</span>
+<span class="text-sm font-medium">Workflows</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-neutral-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">history_edu</span>
+<span class="text-sm font-medium">History</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Nav -->
+<div class="flex flex-col gap-2 border-t border-slate-200 dark:border-neutral-border pt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-neutral-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<div class="flex items-center gap-3 px-3 py-2 mt-2">
+<div class="size-8 rounded-full bg-slate-300 dark:bg-slate-600 bg-center bg-cover" data-alt="User Avatar" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVFclg9kf1f72D7TK7bceamD3gy4j4pnlu5hpB6gujQt5wSJXF1Bv_rf8vdjg0tp47p54bsih2MDKsN9ITa7NO3iocYdqLhVTwcbGT3lVr4TpXzWxDXa4tbN1k2zxvZcEmH7giTdf2wsaWnowoRAhESll_Wu868-DtmHWPKYqFhK76wAVCqxgYdiWsR1sqv5pkQrPComy6ekzuqqroEvfx1pdMjv3RrAqmz-0FAHccziRfvKbBTesiLO2sSJNfeYFSG-H53zgh7PY');"></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium dark:text-white">Alex Morgan</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Researcher</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto h-full p-6 lg:p-12 flex justify-center">
+<div class="w-full max-w-5xl flex flex-col gap-8">
+<!-- Header -->
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Upload Research Paper</h2>
+<p class="text-slate-500 dark:text-slate-400 text-lg">Transform your static PDFs into interactive research workflows for analysis.</p>
+</div>
+<!-- Upload Area -->
+<div class="w-full">
+<div class="relative flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-xl border-slate-300 dark:border-neutral-border bg-slate-50 dark:bg-neutral-dark/50 hover:bg-slate-100 dark:hover:bg-neutral-dark transition-colors cursor-pointer group">
+<div class="flex flex-col items-center justify-center pt-5 pb-6 gap-3">
+<div class="p-4 rounded-full bg-primary/10 text-primary mb-2 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl">cloud_upload</span>
+</div>
+<p class="text-lg font-semibold text-slate-700 dark:text-slate-200">Drop your PDF here</p>
+<p class="text-sm text-slate-500 dark:text-slate-400">or click to browse files (Max 10MB)</p>
+</div>
+<button class="px-6 py-2.5 bg-primary hover:bg-blue-600 text-white font-medium text-sm rounded-lg transition-colors shadow-lg shadow-blue-500/20">
+                        Select File
+                    </button>
+<input class="hidden" type="file"/>
+</div>
+</div>
+<!-- Pipeline Status Section -->
+<div class="bg-white dark:bg-neutral-dark rounded-xl border border-slate-200 dark:border-neutral-border p-6 shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">sync</span>
+                        Processing Pipeline
+                    </h3>
+<span class="px-3 py-1 rounded-full bg-primary/20 text-primary text-xs font-bold uppercase tracking-wider">
+                        Running
+                    </span>
+</div>
+<!-- Processing Item: Active State -->
+<div class="mb-8">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">File: <span class="text-slate-900 dark:text-white font-bold">attention_is_all_you_need.pdf</span></span>
+<span class="text-sm font-mono text-slate-500 dark:text-slate-400">45%</span>
+</div>
+<div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2.5">
+<div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+</div>
+</div>
+<!-- Horizontal Stepper -->
+<div class="w-full overflow-x-auto pb-4">
+<div class="min-w-[700px] flex items-center justify-between relative">
+<!-- Connecting Line Background -->
+<div class="absolute left-0 top-1/2 transform -translate-y-1/2 w-full h-1 bg-slate-200 dark:bg-neutral-border -z-0"></div>
+<!-- Connecting Line Progress -->
+<div class="absolute left-0 top-1/2 transform -translate-y-1/2 h-1 bg-primary -z-0 transition-all duration-1000" style="width: 40%"></div>
+<!-- Step 1: Completed -->
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-white dark:ring-neutral-dark shadow-sm">
+<span class="material-symbols-outlined text-xl">check</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Upload PDF</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Done</p>
+</div>
+</div>
+<!-- Step 2: Completed -->
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="size-10 rounded-full bg-primary flex items-center justify-center text-white ring-4 ring-white dark:ring-neutral-dark shadow-sm">
+<span class="material-symbols-outlined text-xl">check</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Extract Text</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">12 pages</p>
+</div>
+</div>
+<!-- Step 3: Processing (Active) -->
+<div class="relative z-10 flex flex-col items-center gap-2 group">
+<div class="size-10 rounded-full bg-white dark:bg-neutral-dark border-2 border-primary flex items-center justify-center text-primary ring-4 ring-white dark:ring-neutral-dark shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined text-xl animate-spin">progress_activity</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-sm font-bold text-primary">Chunk Data</p>
+<p class="text-xs text-primary/80 font-medium">Processing...</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="relative z-10 flex flex-col items-center gap-2 group opacity-50">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-neutral-border flex items-center justify-center text-slate-500 dark:text-slate-400 ring-4 ring-white dark:ring-neutral-dark">
+<span class="text-sm font-bold">4</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Embed Vectors</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Waiting</p>
+</div>
+</div>
+<!-- Step 5: Pending -->
+<div class="relative z-10 flex flex-col items-center gap-2 group opacity-50">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-neutral-border flex items-center justify-center text-slate-500 dark:text-slate-400 ring-4 ring-white dark:ring-neutral-dark">
+<span class="text-sm font-bold">5</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-sm font-medium text-slate-900 dark:text-white">RLM Query</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Waiting</p>
+</div>
+</div>
+<!-- Step 6: Pending -->
+<div class="relative z-10 flex flex-col items-center gap-2 group opacity-50">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-neutral-border flex items-center justify-center text-slate-500 dark:text-slate-400 ring-4 ring-white dark:ring-neutral-dark">
+<span class="text-sm font-bold">6</span>
+</div>
+<div class="flex flex-col items-center text-center">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Validate</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Finalizing</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Uploads / Example Success State -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1: Success -->
+<div class="bg-white dark:bg-neutral-dark rounded-xl border border-slate-200 dark:border-neutral-border p-5 flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-green-500/20 text-green-500 rounded-lg p-2">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">GenAI_Overview_2024.pdf</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Uploaded 2 hours ago • 2.4 MB</p>
+</div>
+</div>
+<div class="bg-green-500/10 text-green-500 px-2 py-1 rounded text-xs font-bold uppercase">Ready</div>
+</div>
+<div class="h-px bg-slate-100 dark:bg-neutral-border w-full"></div>
+<div class="flex justify-between items-center">
+<div class="flex -space-x-2">
+<div class="size-6 rounded-full bg-slate-700 border border-white dark:border-neutral-dark flex items-center justify-center text-[10px] text-white" title="Vector DB">V</div>
+<div class="size-6 rounded-full bg-slate-600 border border-white dark:border-neutral-dark flex items-center justify-center text-[10px] text-white" title="Graph">G</div>
+</div>
+<button class="text-sm text-primary font-medium hover:underline">View Analysis</button>
+</div>
+</div>
+<!-- Card 2: Failed/Error Example -->
+<div class="bg-white dark:bg-neutral-dark rounded-xl border border-slate-200 dark:border-neutral-border p-5 flex flex-col gap-4 opacity-75">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-3">
+<div class="bg-red-500/20 text-red-500 rounded-lg p-2">
+<span class="material-symbols-outlined">error_outline</span>
+</div>
+<div>
+<h4 class="text-sm font-bold text-slate-900 dark:text-white">Corrupted_Data_Set.pdf</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Uploaded yesterday • 8.1 MB</p>
+</div>
+</div>
+<div class="bg-red-500/10 text-red-500 px-2 py-1 rounded text-xs font-bold uppercase">Failed</div>
+</div>
+<div class="h-px bg-slate-100 dark:bg-neutral-border w-full"></div>
+<div class="flex justify-between items-center">
+<p class="text-xs text-red-400">Error: Unable to extract text layer.</p>
+<button class="text-sm text-slate-500 dark:text-slate-400 font-medium hover:text-white">Retry</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

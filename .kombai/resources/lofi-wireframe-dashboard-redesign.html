@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Redesign — Wireframe</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Comic Sans MS', 'Segoe UI', cursive; background: #fff; color: #333; }
+
+  /* Layout */
+  .shell { display: flex; min-height: 100vh; }
+
+  /* ─── Sidebar ─── */
+  .sidebar {
+    width: 240px; min-width: 240px; background: #f5f5f5; border-right: 2px solid #ccc;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .sidebar-brand { padding: 16px 20px; border-bottom: 2px solid #ccc; display: flex; align-items: center; gap: 10px; }
+  .sidebar-brand .logo { width: 32px; height: 32px; background: #999; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 14px; }
+  .sidebar-brand h2 { font-size: 15px; font-weight: 700; }
+  .sidebar nav { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
+  .sidebar nav a { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; text-decoration: none; color: #666; font-size: 14px; font-weight: 500; }
+  .sidebar nav a.active { background: #e0e0e0; color: #333; font-weight: 700; }
+  .sidebar nav a:hover { background: #eee; }
+  .sidebar nav a .icon { width: 20px; height: 20px; background: #ccc; border-radius: 4px; flex-shrink: 0; }
+  .sidebar nav a.active .icon { background: #999; }
+  .sidebar-footer { padding: 12px; border-top: 2px solid #ccc; }
+  .sidebar-footer .user-row { display: flex; align-items: center; gap: 10px; padding: 8px; }
+  .sidebar-footer .avatar { width: 32px; height: 32px; border-radius: 50%; background: #999; }
+  .sidebar-footer .user-info { flex: 1; min-width: 0; }
+  .sidebar-footer .user-info p { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar-footer .user-info .name { font-weight: 600; color: #333; }
+  .sidebar-footer .user-info .email { color: #999; }
+
+  /* ─── Hamburger (mobile) ─── */
+  .hamburger { display: none; position: fixed; top: 12px; left: 12px; z-index: 100; background: #f5f5f5; border: 2px solid #ccc; border-radius: 6px; width: 40px; height: 40px; cursor: pointer; font-size: 20px; }
+
+  /* ─── Main ─── */
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-y: auto; }
+
+  /* ─── Header ─── */
+  .header { padding: 24px 32px 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .header-left h1 { font-size: 24px; font-weight: 800; margin-bottom: 4px; }
+  .header-left p { font-size: 13px; color: #999; }
+  .header-actions { display: flex; gap: 10px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; border: 2px solid #ccc; background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: #f5f5f5; }
+  .btn-primary { background: #333; color: #fff; border-color: #333; }
+  .btn-primary:hover { background: #555; }
+  .btn .plus { font-size: 16px; font-weight: 700; }
+
+  /* ─── Stats Row ─── */
+  .stats-row { display: flex; gap: 16px; padding: 20px 32px 0; flex-wrap: wrap; }
+  .stat-card { flex: 1; min-width: 140px; padding: 16px 20px; border: 2px solid #ccc; border-radius: 10px; background: #fff; }
+  .stat-card .stat-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+  .stat-card .stat-value { font-size: 22px; font-weight: 800; }
+  .stat-card .stat-sub { font-size: 11px; color: #999; margin-top: 2px; }
+
+  /* ─── Toolbar ─── */
+  .toolbar { display: flex; align-items: center; gap: 12px; padding: 20px 32px; flex-wrap: wrap; }
+  .search-box { flex: 1; min-width: 200px; max-width: 400px; padding: 8px 12px 8px 36px; border: 2px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 13px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") 10px center no-repeat; }
+  .filter-btn { padding: 8px 14px; border: 2px solid #ccc; border-radius: 8px; background: #fff; font-family: inherit; font-size: 12px; cursor: pointer; color: #666; }
+  .filter-btn:hover { background: #f5f5f5; }
+  .sort-btn { padding: 8px 14px; border: 2px solid #ccc; border-radius: 8px; background: #fff; font-family: inherit; font-size: 12px; cursor: pointer; color: #666; }
+  .view-toggle { display: flex; border: 2px solid #ccc; border-radius: 8px; overflow: hidden; margin-left: auto; }
+  .view-toggle button { padding: 6px 12px; border: none; background: #fff; font-family: inherit; font-size: 12px; cursor: pointer; }
+  .view-toggle button.active { background: #e0e0e0; font-weight: 700; }
+
+  /* ─── Paper Grid ─── */
+  .paper-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; padding: 0 32px 32px; }
+  .paper-card { border: 2px solid #ccc; border-radius: 10px; padding: 20px; background: #fff; cursor: pointer; position: relative; transition: border-color 0.15s; }
+  .paper-card:hover { border-color: #999; }
+  .paper-card .card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 12px; }
+  .paper-card .status-badge { display: inline-flex; padding: 3px 8px; border-radius: 4px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: #e0e0e0; color: #666; }
+  .paper-card .status-badge.ready { background: #e8e8e8; color: #333; }
+  .paper-card .card-menu { width: 28px; height: 28px; border: 1px solid #ccc; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; cursor: pointer; background: #fff; color: #999; }
+  .paper-card h3 { font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 4px; min-height: 40px; }
+  .paper-card .authors { font-size: 12px; color: #999; margin-bottom: 10px; }
+  .paper-card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 14px; }
+  .paper-card .tag { font-size: 11px; padding: 2px 8px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 4px; color: #666; }
+  .paper-card .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #eee; font-size: 11px; color: #999; }
+  .paper-card .card-footer .actions { display: flex; gap: 8px; }
+  .paper-card .card-footer .actions button { background: none; border: none; cursor: pointer; color: #999; font-size: 14px; padding: 4px; }
+  .paper-card .view-cta { display: flex; align-items: center; gap: 4px; font-size: 12px; color: #666; font-weight: 600; margin-top: 10px; }
+  .paper-card .view-cta .arrow { font-size: 14px; }
+
+  /* ─── Badges ─── */
+  .reuse-badge { position: absolute; top: -8px; right: -8px; background: #4CAF50; color: #fff; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-family: Arial, sans-serif; font-weight: bold; z-index: 10; }
+  .new-badge { position: absolute; top: -8px; right: -8px; background: #FF9800; color: #fff; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-family: Arial, sans-serif; font-weight: bold; z-index: 10; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    .sidebar { position: fixed; left: -260px; top: 0; bottom: 0; z-index: 50; transition: left 0.2s; }
+    .sidebar.open { left: 0; }
+    .hamburger { display: flex; align-items: center; justify-content: center; }
+    .header { padding: 20px 16px 0; padding-top: 60px; }
+    .stats-row { padding: 16px; }
+    .toolbar { padding: 16px; }
+    .paper-grid { padding: 0 16px 16px; grid-template-columns: 1fr; }
+    .stat-card { min-width: 100px; }
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 40; }
+    .sidebar.open ~ .overlay { display: block; }
+  }
+  @media (max-width: 480px) {
+    .stats-row { gap: 8px; }
+    .stat-card { padding: 12px; }
+    .stat-card .stat-value { font-size: 18px; }
+    .header-actions { width: 100%; }
+    .btn { flex: 1; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <!-- Hamburger toggle for mobile -->
+  <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+  <!-- REUSABLE: Sidebar from @/components/ui/sidebar (shadcn Sidebar component) -->
+  <aside class="sidebar" style="position: relative;">
+    <span class="reuse-badge" title="@/components/ui/sidebar">[REUSE] Sidebar</span>
+
+    <div class="sidebar-brand">
+      <div class="logo">R</div>
+      <h2>ReSearch AI</h2>
+    </div>
+
+    <nav>
+      <a href="#" class="active"><div class="icon"></div> Library</a>
+      <a href="#"><div class="icon"></div> Workflows</a>
+      <a href="#"><div class="icon"></div> Compare Papers</a>
+      <a href="#"><div class="icon"></div> Lit Review</a>
+      <a href="#"><div class="icon"></div> Status</a>
+      <a href="#"><div class="icon"></div> Settings</a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <!-- REUSABLE: Avatar from @/components/ui/avatar -->
+      <div class="user-row" style="position: relative;">
+        <span class="reuse-badge" title="@/components/ui/avatar">[REUSE] Avatar</span>
+        <div class="avatar"></div>
+        <div class="user-info">
+          <p class="name">John Doe</p>
+          <p class="email">john@example.com</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="overlay" onclick="document.querySelector('.sidebar').classList.remove('open')"></div>
+
+  <div class="main">
+
+    <!-- ─── Header ─── -->
+    <div class="header">
+      <div class="header-left">
+        <h1>Research Dashboard</h1>
+        <p>Upload new papers or continue analyzing existing ones</p>
+      </div>
+      <div class="header-actions">
+        <!-- REUSABLE: Button from @/components/ui/button -->
+        <div style="position: relative; display: inline-block;">
+          <span class="reuse-badge" title="@/components/ui/button">[REUSE] Button</span>
+          <button class="btn btn-primary"><span class="plus">+</span> Upload Paper</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Stats Row ─── -->
+    <!-- NEW COMPONENT: StatsRow (to be created at src/app/dashboard/stats-row.tsx) -->
+    <div class="stats-row" style="position: relative;">
+      <span class="new-badge" title="src/app/dashboard/stats-row.tsx">[NEW] StatsRow</span>
+      <div class="stat-card">
+        <div class="stat-label">Total Papers</div>
+        <div class="stat-value">4</div>
+        <div class="stat-sub">+1 this week</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ready</div>
+        <div class="stat-value">4</div>
+        <div class="stat-sub">100% processed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Workflows</div>
+        <div class="stat-value">2</div>
+        <div class="stat-sub">1 active</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Storage</div>
+        <div class="stat-value">8.5 MB</div>
+        <div class="stat-sub">of 500 MB</div>
+      </div>
+    </div>
+
+    <!-- ─── Toolbar ─── -->
+    <div class="toolbar">
+      <!-- REUSABLE: Input from @/components/ui/input -->
+      <div style="position: relative; flex: 1; min-width: 200px; max-width: 400px;">
+        <span class="reuse-badge" title="@/components/ui/input">[REUSE] Input</span>
+        <input type="text" class="search-box" placeholder="Search papers, authors, or tags...">
+      </div>
+
+      <!-- NEW COMPONENT: FilterDropdown (src/app/dashboard/filter-dropdown.tsx) -->
+      <div style="position: relative; display: inline-block;">
+        <span class="new-badge" title="src/app/dashboard/filter-dropdown.tsx">[NEW] FilterDropdown</span>
+        <button class="filter-btn">⚙ Filter by tag ▾</button>
+      </div>
+
+      <button class="sort-btn">↕ Sort: Recent</button>
+
+      <div class="view-toggle">
+        <button class="active">Grid</button>
+        <button>List</button>
+      </div>
+    </div>
+
+    <!-- ─── Paper Grid ─── -->
+    <div class="paper-grid">
+
+      <!-- REUSABLE: Card from @/components/ui/card -->
+      <div class="paper-card" style="position: relative;">
+        <span class="reuse-badge" title="@/components/ui/card">[REUSE] Card</span>
+        <div class="card-top">
+          <span class="status-badge ready">READY</span>
+          <button class="card-menu" title="More actions">⋯</button>
+        </div>
+        <h3>Attention Is All You Need</h3>
+        <p class="authors">Vaswani et al.</p>
+        <div class="tags">
+          <!-- REUSABLE: Badge from @/components/ui/badge -->
+          <span class="tag" style="position:relative"><span style="position:absolute;top:-8px;right:-4px;background:#4CAF50;color:#fff;padding:1px 4px;border-radius:2px;font-size:8px;font-family:Arial;font-weight:bold;z-index:10">[REUSE]</span>NLP</span>
+          <span class="tag">Transformer</span>
+        </div>
+        <div class="card-footer">
+          <span>⏱ 2d ago · 1.2 MB</span>
+          <div class="actions">
+            <button title="View workflow">⑂</button>
+            <button title="Share">⤤</button>
+          </div>
+        </div>
+        <div class="view-cta">View Analysis <span class="arrow">→</span></div>
+      </div>
+
+      <div class="paper-card">
+        <div class="card-top">
+          <span class="status-badge ready">READY</span>
+          <button class="card-menu">⋯</button>
+        </div>
+        <h3>BERT: Pre-training of Deep Bidirectional Transformers</h3>
+        <p class="authors">Devlin et al.</p>
+        <div class="tags">
+          <span class="tag">NLP</span>
+          <span class="tag">Pre-training</span>
+        </div>
+        <div class="card-footer">
+          <span>⏱ 3d ago · 2.4 MB</span>
+          <div class="actions">
+            <button title="View workflow">⑂</button>
+            <button title="Share">⤤</button>
+          </div>
+        </div>
+        <div class="view-cta">View Analysis <span class="arrow">→</span></div>
+      </div>
+
+      <div class="paper-card">
+        <div class="card-top">
+          <span class="status-badge ready">READY</span>
+          <button class="card-menu">⋯</button>
+        </div>
+        <h3>Language Models are Few-Shot Learners</h3>
+        <p class="authors">Brown et al.</p>
+        <div class="tags">
+          <span class="tag">LLM</span>
+          <span class="tag">GPT-3</span>
+        </div>
+        <div class="card-footer">
+          <span>⏱ 4d ago · 3.1 MB</span>
+          <div class="actions">
+            <button title="View workflow">⑂</button>
+            <button title="Share">⤤</button>
+          </div>
+        </div>
+        <div class="view-cta">View Analysis <span class="arrow">→</span></div>
+      </div>
+
+      <div class="paper-card">
+        <div class="card-top">
+          <span class="status-badge ready">READY</span>
+          <button class="card-menu">⋯</button>
+        </div>
+        <h3>Training Language Models to Follow Instructions</h3>
+        <p class="authors">Ouyang et al.</p>
+        <div class="tags">
+          <span class="tag">RLHF</span>
+          <span class="tag">Alignment</span>
+        </div>
+        <div class="card-footer">
+          <span>⏱ 4d ago · 1.8 MB</span>
+          <div class="actions">
+            <button title="View workflow">⑂</button>
+            <button title="Share">⤤</button>
+          </div>
+        </div>
+        <div class="view-cta">View Analysis <span class="arrow">→</span></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ReSearch AI - Paper Viewer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#3c83f6",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101722",
+                        "secondary-dark": "#1a2432",
+                        "border-dark": "#282e39",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display overflow-hidden flex flex-col h-screen">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-border-dark px-6 py-3 bg-secondary-dark/50 backdrop-blur-md">
+<div class="flex items-center gap-4 text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z"></path>
+</svg>
+</div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-[-0.015em]">ReSearch AI</h2>
+</div>
+<!-- Breadcrumbs -->
+<div class="hidden md:flex flex-1 justify-center items-center gap-2">
+<span class="text-slate-400 text-sm">Library</span>
+<span class="text-slate-600 text-sm">/</span>
+<span class="text-white text-sm font-medium">Attention Is All You Need</span>
+<span class="ml-2 px-2 py-0.5 rounded-full bg-green-500/20 text-green-400 text-xs font-medium border border-green-500/30">98% Validated</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex items-center gap-6 mr-4">
+<a class="text-slate-400 hover:text-white text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-white text-sm font-medium transition-colors" href="#">Papers</a>
+<a class="text-slate-400 hover:text-white text-sm font-medium transition-colors" href="#">Workflows</a>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center rounded-lg size-10 bg-border-dark hover:bg-primary/20 hover:text-primary transition-colors text-white">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-cover bg-center border border-border-dark" data-alt="User profile picture" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBo5n-_wbcay5-4pa8VoBLq21DoEMFVLQncOc8R_Dul7HT-wv1Bbfrk0cGfYGivPCP8J0RlJAY-qgoZ_h9NVgsqJLfBnjBfJcwSWBqADpZN7xl1nASkgYGS4IL3Xq_fLtpskl-teOhzQc5peE9KOy29zA2AytxfMlrcfjCal-634VIAAXClDewt-kADqN0CkI0scO_soqlal2LzScYfwmJHVI6bzH2eSWh4kS1Ve2S8MV9WzhOk-sukraP2oKAuutfxvi9x9bDcUOo');"></div>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Left Column: PDF Viewer (60%) -->
+<section class="flex flex-col w-[60%] border-r border-border-dark bg-secondary-dark/30 relative">
+<!-- PDF Toolbar -->
+<div class="flex items-center justify-between px-4 py-2 border-b border-border-dark bg-secondary-dark">
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded hover:bg-slate-700 text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+</button>
+<span class="w-px h-4 bg-slate-700 mx-1"></span>
+<h1 class="text-sm font-medium text-slate-200 truncate max-w-[200px]">Attention Is All You Need.pdf</h1>
+</div>
+<div class="flex items-center gap-2 bg-background-dark rounded-lg p-1 border border-border-dark">
+<button class="p-1 rounded hover:bg-slate-700 text-slate-300 disabled:opacity-50">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="text-xs font-mono text-slate-300 w-12 text-center">100%</span>
+<button class="p-1 rounded hover:bg-slate-700 text-slate-300">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 text-sm text-slate-400">
+<span>Page</span>
+<input class="w-8 h-6 bg-background-dark border border-border-dark rounded text-center text-xs text-white focus:border-primary focus:ring-0" type="text" value="1"/>
+<span>of 15</span>
+</div>
+<span class="w-px h-4 bg-slate-700 mx-1"></span>
+<button class="p-1.5 rounded hover:bg-slate-700 text-slate-300 transition-colors" title="Download">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-1.5 rounded hover:bg-slate-700 text-slate-300 transition-colors" title="Print">
+<span class="material-symbols-outlined text-[20px]">print</span>
+</button>
+</div>
+</div>
+<!-- PDF Content Area (Simulated) -->
+<div class="flex-1 overflow-y-auto bg-[#525659] p-8 flex justify-center scrollbar-thin scrollbar-thumb-slate-600 scrollbar-track-transparent">
+<div class="bg-white text-black w-full max-w-[800px] min-h-[1100px] shadow-2xl p-12 relative">
+<!-- Fake PDF Content -->
+<div class="flex flex-col gap-6">
+<div class="text-center mb-8">
+<h1 class="text-3xl font-bold mb-2">Attention Is All You Need</h1>
+<p class="text-sm text-gray-600 italic">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Łukasz Kaiser, Illia Polosukhin</p>
+<p class="text-xs text-gray-500 mt-1">Google Brain, Google Research, University of Toronto</p>
+</div>
+<div class="flex gap-8 mb-6">
+<div class="flex-1">
+<h2 class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2 border-b pb-1">Abstract</h2>
+<p class="text-sm leading-relaxed text-gray-800 text-justify">
+                                    The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. <span class="bg-primary/20 text-primary-800 border-b-2 border-primary cursor-pointer px-1 rounded-sm" title="Citation validated">Experiments on two machine translation tasks [1]</span> show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.
+                                </p>
+</div>
+</div>
+<div class="columns-2 gap-8 text-sm leading-relaxed text-gray-800 text-justify">
+<p class="mb-4">
+                                Recurrent neural networks, long short-term memory and gated recurrent neural networks in particular, have been firmly established as state of the art approaches in sequence modeling and transduction problems such as language modeling and machine translation.
+                            </p>
+<p class="mb-4">
+<span class="bg-yellow-100 border-b-2 border-yellow-400 cursor-pointer px-1 rounded-sm">Attention mechanisms have become an integral part of compelling sequence modeling and transduction models</span> in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences. In all but a few cases, however, such attention mechanisms are used in conjunction with a recurrent network.
+                            </p>
+<p class="mb-4">
+                                In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.
+                            </p>
+<div class="my-6 p-4 bg-gray-50 border border-gray-200 rounded">
+<div class="h-32 w-full bg-gradient-to-br from-blue-100 to-indigo-50 rounded border border-dashed border-gray-300 flex items-center justify-center text-gray-400 text-xs">
+                                    [Figure 1: The Transformer - model architecture]
+                                </div>
+</div>
+<p>
+                                The Transformer allows for significantly more parallelization and can reach a new state of the art in translation quality after being trained for as little as twelve hours on eight P100 GPUs.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Sidebar Actions (Absolute Positioned on Right of PDF view) -->
+<div class="absolute right-4 top-20 flex flex-col gap-3">
+<button class="group flex items-center justify-center size-10 rounded-full bg-secondary-dark border border-border-dark shadow-lg hover:bg-primary text-slate-300 hover:text-white transition-all relative" title="View Workflow DAG">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+<span class="absolute right-full mr-2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity pointer-events-none">View Workflow</span>
+</button>
+<button class="group flex items-center justify-center size-10 rounded-full bg-secondary-dark border border-border-dark shadow-lg hover:bg-green-600 text-slate-300 hover:text-white transition-all relative" title="Validate Citations">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span class="absolute right-full mr-2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity pointer-events-none">Validate Citations</span>
+</button>
+<button class="group flex items-center justify-center size-10 rounded-full bg-secondary-dark border border-border-dark shadow-lg hover:bg-purple-600 text-slate-300 hover:text-white transition-all relative" title="Find Gaps">
+<span class="material-symbols-outlined text-[20px]">travel_explore</span>
+<span class="absolute right-full mr-2 bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity pointer-events-none">Find Gaps</span>
+</button>
+</div>
+</section>
+<!-- Right Column: Multi-Agent Chat (40%) -->
+<section class="flex flex-col w-[40%] bg-background-dark border-l border-border-dark">
+<!-- Chat Header -->
+<div class="p-4 border-b border-border-dark bg-secondary-dark/30">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-white font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smart_toy</span>
+                        AI Research Assistant
+                    </h3>
+<div class="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-xs">school</span>
+<span class="text-xs font-medium text-primary">Context: PhD Researcher</span>
+</div>
+</div>
+<!-- Agent Selector -->
+<div class="flex p-1 bg-background-dark rounded-lg border border-border-dark">
+<button class="flex-1 flex items-center justify-center gap-2 py-1.5 rounded-md text-sm font-medium bg-secondary-dark text-white shadow-sm border border-border-dark">
+<span class="material-symbols-outlined text-[16px] text-blue-400">summarize</span>
+                        Summarizer
+                    </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-1.5 rounded-md text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-green-400">check_circle</span>
+                        Fact-Checker
+                    </button>
+<button class="flex-1 flex items-center justify-center gap-2 py-1.5 rounded-md text-sm font-medium text-slate-400 hover:text-white hover:bg-white/5 transition-colors">
+<span class="material-symbols-outlined text-[16px] text-red-400">rate_review</span>
+                        Critic
+                    </button>
+</div>
+</div>
+<!-- Chat Messages Area -->
+<div class="flex-1 overflow-y-auto p-4 space-y-6 scrollbar-thin scrollbar-thumb-slate-700">
+<!-- System/Agent Message -->
+<div class="flex gap-4">
+<div class="size-8 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-blue-400 text-sm">summarize</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[90%]">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-slate-200">Summarizer Agent</span>
+<span class="text-xs text-slate-500">10:23 AM</span>
+</div>
+<div class="p-3 bg-secondary-dark rounded-lg rounded-tl-none border border-border-dark text-sm text-slate-300 leading-relaxed shadow-sm">
+<p>I've analyzed the paper "Attention Is All You Need". This paper proposes the <strong class="text-white">Transformer</strong> architecture, which replaces traditional recurrent layers with self-attention mechanisms.</p>
+<div class="mt-3 flex gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-xs text-slate-300">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> NLP
+                                </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-xs text-slate-300">
+<span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span> Deep Learning
+                                </span>
+</div>
+</div>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex gap-4 flex-row-reverse">
+<div class="size-8 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-slate-300 text-sm">person</span>
+</div>
+<div class="flex flex-col gap-1 items-end max-w-[90%]">
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">10:24 AM</span>
+<span class="text-sm font-bold text-slate-200">You</span>
+</div>
+<div class="p-3 bg-primary rounded-lg rounded-tr-none text-sm text-white leading-relaxed shadow-md">
+<p>Can you verify the claims about training efficiency compared to RNNs?</p>
+</div>
+</div>
+</div>
+<!-- Agent Message (Fact Checker) -->
+<div class="flex gap-4">
+<div class="size-8 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-green-400 text-sm">fact_check</span>
+</div>
+<div class="flex flex-col gap-1 max-w-[90%]">
+<div class="flex items-center gap-2">
+<span class="text-sm font-bold text-slate-200">Fact-Checker Agent</span>
+<span class="text-xs text-slate-500">10:25 AM</span>
+</div>
+<div class="p-3 bg-secondary-dark rounded-lg rounded-tl-none border border-border-dark text-sm text-slate-300 leading-relaxed shadow-sm">
+<p>I'm cross-referencing the training times. The paper claims the base model was trained in 12 hours on 8 P100 GPUs.</p>
+<div class="mt-3 p-2 bg-background-dark rounded border border-border-dark">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-green-500 text-sm">verified</span>
+<span class="text-xs font-bold text-green-400">Verification Successful</span>
+</div>
+<p class="text-xs text-slate-400">
+                                    Compared to GNMT (Wu et al., 2016) which took significantly longer, this represents a <span class="text-white font-medium">10x-100x improvement</span> in training efficiency for similar BLEU scores.
+                                </p>
+</div>
+<div class="mt-2 flex gap-2">
+<button class="text-xs text-primary hover:text-primary/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">link</span> View Source [14]
+                                </button>
+<button class="text-xs text-primary hover:text-primary/80 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">link</span> View Source [23]
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-4 bg-secondary-dark border-t border-border-dark">
+<div class="relative flex items-end gap-2 bg-background-dark border border-border-dark rounded-xl p-2 focus-within:ring-1 focus-within:ring-primary focus-within:border-primary transition-all">
+<button class="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-white/5 transition-colors" title="Attach context">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</button>
+<textarea class="w-full bg-transparent border-none text-white text-sm focus:ring-0 px-0 py-2 min-h-[44px] max-h-[120px] resize-none scrollbar-thin" placeholder="Ask about methodology, results, or request a critique..." rows="1"></textarea>
+<button class="p-2 text-white bg-primary rounded-lg hover:bg-primary/90 transition-colors shadow-lg">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</button>
+</div>
+<div class="text-center mt-2">
+<p class="text-[10px] text-slate-500">AI can make mistakes. Please verify critical information.</p>
+</div>
+</div>
+</section>
+</main>
+</body></html>
